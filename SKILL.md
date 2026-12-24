@@ -42,9 +42,9 @@ Draft a clear English Conventional Commits message in a code block and ask how t
 - **Cancel** → Abort with zero Git writes.
 
 ## Step 4: Target Branch & Scope
-Check `git branch` and `git remote -v`, then confirm destination (if no remote, recommend option 3 or ask for a remote URL; if partial staged changes coexist with unstaged/untracked files, also confirm **staged only** vs. **stage all**):
+Check `git branch -a` and `git remote -v`, briefly list existing branches, then confirm destination (if no remote, recommend option 3 or ask for a remote URL; if partial staged changes coexist with unstaged/untracked files, also confirm **staged only** vs. **stage all**):
 1. **Push to `<remote>/<current-branch>` (Recommended if remote exists)** → Step 5.
-2. **Switch / create branch and push** → Checkout existing branch (warn on conflicts) or `git checkout -b <new-branch>` → Step 5.
+2. **Switch / create branch and push** → Match the user's branch name against existing branches: if matched, checkout (warn on conflicts) → Step 5; if explicitly requested as new, run `git checkout -b <name>` → Step 5; if unmatched and not explicitly new, prompt once to **create `<name>`**, **switch to a similar branch**, or **re-enter/cancel**.
 3. **Commit locally only** → Step 5 (skip push).
 4. **Cancel** → Abort with zero Git writes.
 
