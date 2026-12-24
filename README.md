@@ -58,7 +58,9 @@ Open your Git project as the active workspace (or launch your agent inside the r
 /git-sync-push
 ```
 
-> **Tip — Choosing the response language**: In an ongoing conversation, the skill automatically follows the language you've been using (ignoring pasted code and logs). In a brand-new chat with no prior history, a bare `/git-sync-push` defaults to English—to start immediately in another language, simply append a short cue in that language (e.g., `/git-sync-push 同步`, `/git-sync-push en français`, or `/git-sync-push en español`).
+> **Tips**
+> - **Choosing the response language**: In an ongoing conversation, the skill automatically follows the language you've been using (ignoring pasted code and logs). In a brand-new chat with no prior history, a bare `/git-sync-push` defaults to English—to start immediately in another language, simply append a short cue in that language (e.g., `/git-sync-push 同步`, `/git-sync-push en français`, or `/git-sync-push en español`).
+> - **Going back at any time**: Before final execution (Step 5), nothing is written to Git. If you change your mind at any prompt (e.g., want to inspect the full diff or tweak the commit message), simply reply asking to go back to an earlier step.
 
 ## License
 
