@@ -52,11 +52,11 @@ git clone https://github.com/fengweijun-code/git-sync-push.git "$env:USERPROFILE
 
 ### Other Agent Skills–Compatible Tools
 
-Clone or copy this repository into your agent's skills directory (for example, `.claude/skills/git-sync-push` or `~/.claude/skills/git-sync-push` for Claude Code, or `.cursor/skills/git-sync-push` for Cursor).
+Clone or copy this repository into your agent's skills directory—for example, `.claude/skills/git-sync-push` or `~/.claude/skills/git-sync-push` for **Claude Code**, `.agents/skills/git-sync-push` or `~/.codex/skills/git-sync-push` for **Codex**, or `.cursor/skills/git-sync-push` for **Cursor**.
 
 ## Usage
 
-Open your Git project as the active workspace (or launch your agent inside the repository directory), then invoke directly in the chat input:
+Open your Git project as the active workspace (or launch your agent inside the repository directory), then invoke directly in the chat input (or use `$git-sync-push` in Codex):
 
 ```text
 /git-sync-push

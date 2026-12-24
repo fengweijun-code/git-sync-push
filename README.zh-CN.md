@@ -52,11 +52,11 @@ git clone https://github.com/fengweijun-code/git-sync-push.git "$env:USERPROFILE
 
 ### 其他兼容 Agent Skills 的工具
 
-将本仓库克隆或复制到对应工具的 skills 目录即可（例如 Claude Code 的 `.claude/skills/git-sync-push` 或 `~/.claude/skills/git-sync-push`，Cursor 的 `.cursor/skills/git-sync-push`）。
+将本仓库克隆或复制到对应工具的 skills 目录即可——例如 **Claude Code** 的 `.claude/skills/git-sync-push` 或 `~/.claude/skills/git-sync-push`，**Codex** 的 `.agents/skills/git-sync-push` 或 `~/.codex/skills/git-sync-push`，以及 **Cursor** 的 `.cursor/skills/git-sync-push`。
 
 ## 使用方法
 
-先将你的 Git 项目打开为当前工作区（或在仓库目录内启动 Agent），然后在对话框中输入：
+先将你的 Git 项目打开为当前工作区（或在仓库目录内启动 Agent），然后在对话框中输入（在 Codex 中也可使用 `$git-sync-push`）：
 
 ```text
 /git-sync-push
