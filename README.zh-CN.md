@@ -2,6 +2,8 @@
 
 [English](./README.md) | 简体中文
 
+> **Automate execution, preserve human authority.** — 自动化执行，保留人的决策权。
+
 面向 AI 编程 Agent（**Antigravity**、**Claude Code**、**Cursor**、**Codex** 及其他兼容 [Agent Skills](https://agentskills.io) 标准的工具）的交互式 Git 审查、提交与推送 Skill。
 
 仅约 60 行纯 Markdown 指令、零可执行脚本，并通过严格的确认护栏避免 Agent 在未经确认的情况下擅自暂存、提交或强推代码。

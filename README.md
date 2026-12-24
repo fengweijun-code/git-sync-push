@@ -2,6 +2,8 @@
 
 English | [简体中文](./README.zh-CN.md)
 
+> **Automate execution, preserve human authority.**
+
 An interactive Git review, commit, and push skill for AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other [Agent Skills](https://agentskills.io)-compatible tools).
 
 Pure Markdown instructions (~60 lines), zero executable scripts, and strict confirmation guardrails designed to keep your agent from staging, committing, or force-pushing behind your back.
