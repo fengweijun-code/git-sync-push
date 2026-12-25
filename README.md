@@ -4,115 +4,139 @@ English | [简体中文](./README.zh-CN.md)
 
 > **Automate execution, preserve human authority.**
 
-A lightweight, pure-Markdown interactive Git review, commit, and push skill for AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other [Agent Skills](https://agentskills.io)-compatible tools).
+Let your AI coding agent inspect your changes, draft a clean commit message, and run Git commit and push for you. Review every step carefully, or tell it your choices up front so it only asks about what you haven't decided yet.
 
-~60 lines of pure Markdown instructions, zero executable scripts, and an unbreakable safety floor—letting you choose anywhere from careful step-by-step review to one-shot (`fast`) or zero-prompt (`auto`) sync without giving up control.
+~60 lines of pure Markdown, zero executable scripts—works with **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other [Agent Skills](https://agentskills.io)-compatible tools.
 
-## Quick Usage
+## See It in Action
 
-Invoke directly in your project workspace chat (or use `$git-sync-push-lite` in Codex):
-
-| Invocation | Prompts | Best For |
-| :--- | :---: | :--- |
-| `/git-sync-push-lite` | Step-by-step | Larger changes where you want to review each decision |
-| `/git-sync-push-lite fast` *(or `one-shot` / `快速` / `一框确认`)* | **1 card** | Routine updates—inspect scope, message, and branch in one card, then confirm once |
-| `/git-sync-push-lite skip diff, push current branch` | **Unset only** | You already know part of your intent—pre-fill those slots and only confirm the rest |
-| `/git-sync-push-lite auto` *(or `skip all confirmations` / `全自动` / `免确认`)* | **0** *(fallback on risk)* | Tiny, obvious edits—executes immediately if all safety checks pass |
-
-### Composable Intent Pre-fill
-
-Combine presets and natural-language (or short-token) overrides freely. Precedence is strictly **`Safety floor > explicit slots > preset > defaults`**:
-
-- **Slots**: `scope` (`staged` / `all`) · `diff` (`skip` / `show`) · `message` (`auto` / literal text / `ask`) · `target` (`current` / `local-only` / `<branch>`)
-- **Examples**:
-  ```text
-  /git-sync-push-lite fast, staged only, local only
-  /git-sync-push-lite auto, but let me review the commit message
-  /git-sync-push-lite skip diff, commit "docs: fix typo", push current branch
-  ```
-- **No accidental triggers**: Casual phrasing like `"push it"`, `"sync now"`, or `"帮我同步/提交/推送一下"` always stays in default step-by-step mode, and permission is never inferred from change size.
-
-<details>
-<summary>Preview: <code>fast</code> one-shot card &amp; <code>auto</code> safety fallback</summary>
-
-**`/git-sync-push-lite fast` (single confirmation card):**
 ```text
-Mode: fast | scope=all, diff=skip, target=origin/main
-Changes: M README.md (fix missing closing parenthesis)
-Safety: Passed (no secrets, branch synced)
-Message: docs: fix missing closing parenthesis in README
+You: /git-sync-push-lite
 
-1. Confirm & execute (Recommended)
-2. Show full diff
-3. Modify (message / scope / target)
-4. Cancel
+Agent:
+Current branch: main (synced with origin/main)
+2 files changed:
+  M src/login.ts   Fix login state check
+  M README.md      Update usage guide
+
+Show full diff for all changes?
+  1. No (Recommended)
+  2. Yes
+
+You: No
+
+Agent:
+Proposed commit message:
+  fix: correct login state detection and update README
+
+  1. Confirm (Recommended)
+  2. Modify
+  3. Write manually
+  4. Cancel
+
+You: Confirm
+
+Agent:
+Where should this go?
+  1. Push to origin/main (Recommended)
+  2. Switch or create branch and push
+  3. Commit locally only
+  4. Cancel
+
+You: 1
+
+Agent:
+Committed `a1b2c3d` and pushed to origin/main. Working tree clean.
 ```
 
-**`/git-sync-push-lite auto` when a secret or mixed staging is detected:**
-- Automatically halts zero-prompt execution, echoes the detected risk, and prompts **only** for the unresolved safety decision before proceeding or aborting.
-
-</details>
-
-## Safety Floor (Always Enforced)
-
-Even in `fast` or `auto` mode, the skill **never bypasses core safety checks** and automatically stops or falls back to confirmation on:
-
-- **Abnormal Git states**: Not a Git repo, unmerged conflicts, active `merge`/`rebase`/`cherry-pick`/`revert`, or detached `HEAD`.
-- **Suspected secrets**: Scans staged, unstaged, untracked files, and unpushed local commits for `.env*`, API keys/tokens, and private keys (blocks push on secrets in pending commits; requires confirmation to exclude/unstage uncommitted files; never prints raw secret values).
-- **Branch & remote hazards**: `behind` or `diverged` tracking status, missing or multiple remotes, or non-exact/new branch names.
-- **Ambiguous scope**: Partial staged and unstaged/untracked changes coexisting without an explicit `staged` or `all` instruction.
-- **Zero-write guardrails**: No Git writes before confirmation (or verified `auto`), never `--force`, and canceling leaves your index and branch untouched.
-
 ## Installation
-
-### Quick Install (Cross-Agent)
 
 ```bash
 npx skills add fengweijun-code/git-sync-push-lite
 ```
 
-### Google Antigravity
+<details>
+<summary>Manual installation (Antigravity, Claude Code, Codex, Cursor)</summary>
+
+**Google Antigravity**
 
 ```bash
 # Project-level (macOS / Linux / Git Bash)
 git clone https://github.com/fengweijun-code/git-sync-push-lite.git .agents/skills/git-sync-push-lite
 
-# Global for all projects (macOS / Linux / Git Bash)
+# Global (macOS / Linux / Git Bash)
 git clone https://github.com/fengweijun-code/git-sync-push-lite.git ~/.gemini/config/skills/git-sync-push-lite
 ```
 
 ```powershell
-# Global for all projects (Windows PowerShell)
+# Global (Windows PowerShell)
 git clone https://github.com/fengweijun-code/git-sync-push-lite.git "$env:USERPROFILE\.gemini\config\skills\git-sync-push-lite"
 ```
 
-### Other Agent Skills–Compatible Tools
+**Other tools**: Clone or copy this repository into `.claude/skills/git-sync-push-lite` or `~/.claude/skills/git-sync-push-lite` (**Claude Code**), `.agents/skills/git-sync-push-lite` or `~/.codex/skills/git-sync-push-lite` (**Codex**), or `.cursor/skills/git-sync-push-lite` (**Cursor**).
 
-Clone or copy this repository into your agent's skills directory—for example, `.claude/skills/git-sync-push-lite` or `~/.claude/skills/git-sync-push-lite` for **Claude Code**, `.agents/skills/git-sync-push-lite` or `~/.codex/skills/git-sync-push-lite` for **Codex**, or `.cursor/skills/git-sync-push-lite` for **Cursor**.
+</details>
 
-## Features
+## Quick Start
+
+**First time using it?** Just run `/git-sync-push-lite` inside your Git workspace (or `$git-sync-push-lite` in Codex). No flags to learn—it summarizes your changes first, walks you through each choice, and never modifies your repo until you confirm.
+
+Once you're comfortable, use shortcuts when you want to move faster:
+
+| Command | How it runs |
+| :--- | :--- |
+| `/git-sync-push-lite` | Walks through each decision step by step |
+| `/git-sync-push-lite fast` | Shows scope, summary, commit message, and target in one card—confirm once |
+| `/git-sync-push-lite auto` | Runs immediately if every safety check passes (pauses if anything needs attention) |
+
+## Tell It Your Choices Up Front
+
+Already know what you want? Just say it in plain language—it skips what you've already decided and only asks about the rest:
+
+```text
+/git-sync-push-lite staged only, commit locally without pushing
+/git-sync-push-lite skip diff, push to current branch
+/git-sync-push-lite auto, but let me review the commit message
+```
+
+<details>
+<summary>All options, shortcut aliases, and precedence rules</summary>
+
+- **What you can specify up front**:
+  - **Scope**: staged only (`staged`) or all changes (`all`)
+  - **Full diff**: skip (`skip`) or show immediately (`show`)
+  - **Commit message**: accept draft (`auto`), use exact text, or require review (`ask`)
+  - **Destination**: current branch (`current`), commit locally only (`local-only`), or a specific branch name
+- **Shortcut aliases**:
+  - `fast`: `fast`, `one-shot`, `快速`, `一框确认`
+  - `auto`: `auto`, `skip all confirmations`, `全自动`, `免确认`
+- **Priority**: Safety checks always come first, followed by your specific instructions, then `fast` / `auto`, then defaults. Whenever anything is pre-filled or skipped, the agent echoes the active choices on one line first.
+
+</details>
+
+## How It Protects Your Repo
+
+- **Nothing changes before you confirm**: No `checkout`, `add`, `commit`, or `push` runs ahead of time. Before execution, you can go back, revise any choice, or cancel without leaving stray staged files or branch changes.
+- **Pauses when something looks risky** *(even in `fast` or `auto`)*:
+  - Stops on conflicts, active `merge`/`rebase`/`cherry-pick`/`revert`, or detached `HEAD`.
+  - Scans staged, unstaged, untracked files, and unpushed commits for `.env*`, API keys/tokens, and private keys (blocks push if found in local commit history; asks to exclude/unstage uncommitted files; never echoes raw secrets).
+  - Pauses on `behind`/`diverged` branches, mixed staged and unstaged changes (never silently widens what you staged), missing/multiple remotes, or new/unmatched branch names.
+- **Built for real-world hiccups**:
+  - Never uses `--force`.
+  - Casual phrases like `"push it"` or `"sync now"` never trigger `fast` or `auto`.
+  - If local commit succeeds but push fails, it gives you the Commit ID, confirms you don't need to re-commit, and explains why only push failed.
+- **Security boundary**: Because this skill is pure Markdown instructions rather than hard-coded Git hooks, continue using `.gitignore` and remote branch protection on critical repositories.
+
+<details>
+<summary>More details (full workflow, special files, languages, and edge cases)</summary>
 
 - **Explicit invocation only**: Loads only when invoked via `/git-sync-push-lite` (or named directly); never auto-triggers during normal conversation.
-- **Flexible speed, fixed safety**: Seamless switching between `step`, `fast`, `auto`, and per-slot pre-fill, with one-line intent echo for full transparency.
-- **Smart change review**:
-  - Cell-level `.ipynb` notebook diffs with `execution_count` and metadata noise stripped.
-  - Lockfiles and generated files summarized via `git diff --stat` by default to keep context clean.
-  - Handles real-world Git edge cases cleanly: initial commits (no `HEAD` yet), push-only mode (pending local commits or unpublished branches), and repositories without remotes.
-- **Cross-agent & multilingual**: Uses the host agent's native interactive choice tool when available (falling back to numbered chat options), and automatically matches your language.
+- **Complete 5-step flow**: (1) Inspect repo state, secrets, and pending commits → (2) Resolve mixed scope and optional full diff → (3) Draft or accept Conventional Commits message → (4) Confirm target branch/remote or local-only → (5) Execute safely and verify with `git status -sb` and `git log -n 1 --oneline`.
+- **Cleaner diffs for noisy files**: Strips `execution_count` and metadata from `.ipynb` notebooks; summarizes lockfiles and generated files (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `poetry.lock`, `uv.lock`, `Cargo.lock`, `*.min.*`) with `git diff --stat` unless full output is requested.
+- **Special repo states**: Handles repositories with no commits yet, existing unpushed commits / unpublished branches (push-only flow), local-only repos without remotes, and commits via UTF-8 no-BOM temp files (safe for multiline/quoted messages on Windows).
+- **Language matching**: Follows the language of your current message or prior conversation. In a brand-new chat, a bare `/git-sync-push-lite` defaults to English—add a short cue to start in another language (e.g., `/git-sync-push-lite 同步` or `/git-sync-push-lite en français`).
 
-## Workflow Overview
-
-0. **Explicit Intent Pre-fill (Optional)**: Parses explicit slots/presets (`fast`, `auto`, `scope`, `diff`, `message`, `target`), enforces precedence and non-triggers, and echoes active overrides in one line.
-1. **Inspect & Summarize**: Aborts on abnormal Git states, screens uncommitted changes and pending commits for secrets, resolves `behind`/`diverged` tracking, and summarizes status or routes to push-only mode.
-2. **Scope & Optional Full Diff**: Resolves mixed staged/unstaged scope (never silently widening) and optionally displays full in-scope diffs grouped by file.
-3. **Commit Message**: Drafts an English Conventional Commits message matching the confirmed scope (unless supplied verbatim) and lets you confirm, modify, enter manually, or cancel.
-4. **Target Branch**: Lists existing branches/remotes and resolves push to current branch, switch/create branch (confirming new or unmatched branch names), local-only commit, or cancel.
-5. **Execute & Verify**: Performs any confirmed branch switch, verifies staged files exclude flagged secrets, commits via a UTF-8 no-BOM temp file, pushes (clearly distinguishing commit success vs. push failure), and reports final status.
-
-> **Tips**
-> - **Choosing the response language**: In an ongoing conversation, the skill follows your dominant language (ignoring pasted code and logs). In a brand-new chat, a bare `/git-sync-push-lite` defaults to English—append a short cue to start in another language (e.g., `/git-sync-push-lite 同步`, `/git-sync-push-lite 快速`, or `/git-sync-push-lite en français`).
-> - **Going back at any time**: Before Step 5 execution, nothing is written to Git. Ask to revise any earlier choice at any prompt without side effects.
-> - **Security note**: Because this skill consists of pure Markdown instructions relying on agent adherence rather than hard-coded Git hooks, continue using `.gitignore` and remote branch protection rules on critical repositories.
+</details>
 
 ## License
 
