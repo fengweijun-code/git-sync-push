@@ -6,7 +6,7 @@ English | [简体中文](./README.zh-CN.md)
 
 A lightweight, pure-Markdown interactive Git review, commit, and push skill for AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other [Agent Skills](https://agentskills.io)-compatible tools).
 
-~85 lines of pure Markdown instructions, zero executable scripts, and an unbreakable safety floor—letting you choose anywhere from careful step-by-step review to one-shot (`fast`) or zero-prompt (`auto`) sync without giving up control.
+~75 lines of pure Markdown instructions, zero executable scripts, and an unbreakable safety floor—letting you choose anywhere from careful step-by-step review to one-shot (`fast`) or zero-prompt (`auto`) sync without giving up control.
 
 ## Quick Usage
 

@@ -6,7 +6,7 @@
 
 面向 AI 编程 Agent（**Antigravity**、**Claude Code**、**Cursor**、**Codex** 及其他兼容 [Agent Skills](https://agentskills.io) 标准的工具）的轻量纯 Markdown 交互式 Git 审查、提交与推送 Skill。
 
-仅约 85 行纯 Markdown 指令、零可执行脚本，并在**不可绕过的安全底线**之上提供从「逐步审查」到「一框快推（`fast`）」「全自动（`auto`）」的按需提速体验——既守住安全，又不浪费时间。
+仅约 75 行纯 Markdown 指令、零可执行脚本，并在**不可绕过的安全底线**之上提供从「逐步审查」到「一框快推（`fast`）」「全自动（`auto`）」的按需提速体验——既守住安全，又不浪费时间。
 
 ## 高频提效用法
 
