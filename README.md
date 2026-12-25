@@ -6,7 +6,7 @@ English | [简体中文](./README.zh-CN.md)
 
 A lightweight, pure-Markdown interactive Git review, commit, and push skill for AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other [Agent Skills](https://agentskills.io)-compatible tools).
 
-~75 lines of pure Markdown instructions, zero executable scripts, and an unbreakable safety floor—letting you choose anywhere from careful step-by-step review to one-shot (`fast`) or zero-prompt (`auto`) sync without giving up control.
+~60 lines of pure Markdown instructions, zero executable scripts, and an unbreakable safety floor—letting you choose anywhere from careful step-by-step review to one-shot (`fast`) or zero-prompt (`auto`) sync without giving up control.
 
 ## Quick Usage
 
@@ -30,7 +30,7 @@ Combine presets and natural-language (or short-token) overrides freely. Preceden
   /git-sync-push-lite auto, but let me review the commit message
   /git-sync-push-lite skip diff, commit "docs: fix typo", push current branch
   ```
-- **No accidental triggers**: Casual phrasing like `"push it"`, `"sync now"`, or `"帮我同步/提交/推送一下"` always stays in default step-by-step mode, and mode keywords inside branch names or commit messages never trigger `fast` or `auto`.
+- **No accidental triggers**: Casual phrasing like `"push it"`, `"sync now"`, or `"帮我同步/提交/推送一下"` always stays in default step-by-step mode, and permission is never inferred from change size.
 
 <details>
 <summary>Preview: <code>fast</code> one-shot card &amp; <code>auto</code> safety fallback</summary>
@@ -97,7 +97,7 @@ Clone or copy this repository into your agent's skills directory—for example, 
 - **Smart change review**:
   - Cell-level `.ipynb` notebook diffs with `execution_count` and metadata noise stripped.
   - Lockfiles and generated files summarized via `git diff --stat` by default to keep context clean.
-  - Handles real-world Git edge cases cleanly: initial commits (no `HEAD` yet), push-only mode (pending local commits or unpublished branches), repositories without remotes, and post-checkout outgoing-range rechecks.
+  - Handles real-world Git edge cases cleanly: initial commits (no `HEAD` yet), push-only mode (pending local commits or unpublished branches), and repositories without remotes.
 - **Cross-agent & multilingual**: Uses the host agent's native interactive choice tool when available (falling back to numbered chat options), and automatically matches your language.
 
 ## Workflow Overview
@@ -106,7 +106,7 @@ Clone or copy this repository into your agent's skills directory—for example, 
 1. **Inspect & Summarize**: Aborts on abnormal Git states, screens uncommitted changes and pending commits for secrets, resolves `behind`/`diverged` tracking, and summarizes status or routes to push-only mode.
 2. **Scope & Optional Full Diff**: Resolves mixed staged/unstaged scope (never silently widening) and optionally displays full in-scope diffs grouped by file.
 3. **Commit Message**: Drafts an English Conventional Commits message matching the confirmed scope (unless supplied verbatim) and lets you confirm, modify, enter manually, or cancel.
-4. **Target Branch**: Lists existing branches/remotes and resolves push to current branch, switch/create branch (with typo-safe matching and outgoing-range recheck), local-only commit, or cancel.
+4. **Target Branch**: Lists existing branches/remotes and resolves push to current branch, switch/create branch (confirming new or unmatched branch names), local-only commit, or cancel.
 5. **Execute & Verify**: Performs any confirmed branch switch, verifies staged files exclude flagged secrets, commits via a UTF-8 no-BOM temp file, pushes (clearly distinguishing commit success vs. push failure), and reports final status.
 
 > **Tips**

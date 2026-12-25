@@ -6,7 +6,7 @@
 
 面向 AI 编程 Agent（**Antigravity**、**Claude Code**、**Cursor**、**Codex** 及其他兼容 [Agent Skills](https://agentskills.io) 标准的工具）的轻量纯 Markdown 交互式 Git 审查、提交与推送 Skill。
 
-仅约 75 行纯 Markdown 指令、零可执行脚本，并在**不可绕过的安全底线**之上提供从「逐步审查」到「一框快推（`fast`）」「全自动（`auto`）」的按需提速体验——既守住安全，又不浪费时间。
+仅约 60 行纯 Markdown 指令、零可执行脚本，并在**不可绕过的安全底线**之上提供从「逐步审查」到「一框快推（`fast`）」「全自动（`auto`）」的按需提速体验——既守住安全，又不浪费时间。
 
 ## 高频提效用法
 
@@ -30,7 +30,7 @@
   /git-sync-push-lite 全自动，但我要核对一下 commit
   /git-sync-push-lite 不看改动，commit 写 "docs: fix typo"，推当前分支
   ```
-- **防误触发保证**：日常口语（如“帮我同步/提交/推送一下”、“push it”、“sync now”）**不会**触发 `fast` 或 `auto`，一律走默认逐步确认；分支名或提交文案里包含 `auto`/`fast` 字样也不会误触发模式。
+- **防误触发保证**：日常口语（如“帮我同步/提交/推送一下”、“push it”、“sync now”）**不会**触发 `fast` 或 `auto`，一律走默认逐步确认，且绝不因改动行数少而擅自跳过确认。
 
 <details>
 <summary>查看示例：<code>fast</code> 合单确认卡 &amp; <code>auto</code> 安全熔断效果</summary>
@@ -97,7 +97,7 @@ git clone https://github.com/fengweijun-code/git-sync-push-lite.git "$env:USERPR
 - **智能变更审查**：
   - 针对 `.ipynb` Notebook 过滤 `execution_count` 和元数据噪音，按单元格展示代码与 Markdown 差异。
   - 对 lockfile 与自动生成文件默认仅展示 `git diff --stat` 行数统计，避免撑爆上下文。
-  - 妥善处理真实仓库边界：尚无首次 commit（无 `HEAD`）、仅推送模式（有待推本地提交或未发布分支）、无远端仓库，以及切换分支后对实际推送范围的二次校验。
+  - 妥善处理真实仓库边界：尚无首次 commit（无 `HEAD`）、仅推送模式（有待推本地提交或未发布分支）及无远端仓库等场景。
 - **跨 Agent 与多语言自适应**：优先调用宿主 Agent 原生交互选择组件（不支持时自动回退为编号选项），并自动匹配你的对话语言。
 
 ## 工作流概览
@@ -106,7 +106,7 @@ git clone https://github.com/fengweijun-code/git-sync-push-lite.git "$env:USERPR
 1. **检查与汇总**：拦截异常 Git 状态，筛查未提交改动与待推提交中的敏感信息，先处理 `behind`/`diverged` 跟踪状态，汇总改动或进入仅推送模式。
 2. **确认范围与按需 Diff**：处理混合暂存范围（排除后为空则直接停止，绝不静默扩大范围），并按需按文件完整展示范围内的代码差异。
 3. **确定提交信息**：若未直接指定原文，则基于确认范围起草英文 Conventional Commits 提交信息，支持确认、修改、手动填写或取消。
-4. **确认目标分支**：列出已有分支与远端，支持推送当前分支、切换/新建分支（防拼错匹配 + 切换后二次安全校验）、仅本地提交或取消。
+4. **确认目标分支**：列出已有分支与远端，支持推送当前分支、切换/新建分支（新建或未匹配分支名需确认）、仅本地提交或取消。
 5. **执行并校验**：按确认切换分支，核验暂存区不包含已排除敏感文件，通过无 BOM UTF-8 临时文件安全提交，执行推送（若仅 push 失败会明确提示本地已提交成功及 Commit ID），最后汇报完整结果。
 
 > **使用提示**
