@@ -1,16 +1,16 @@
-# git-sync-push
+# git-sync-push-lite
 
 English | [简体中文](./README.zh-CN.md)
 
 > **Automate execution, preserve human authority.**
 
-An interactive Git review, commit, and push skill for AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other [Agent Skills](https://agentskills.io)-compatible tools).
+A lightweight, pure-Markdown interactive Git review, commit, and push skill for AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, and other [Agent Skills](https://agentskills.io)-compatible tools).
 
 Pure Markdown instructions (~60 lines), zero executable scripts, and strict confirmation guardrails designed to keep your agent from staging, committing, or force-pushing behind your back.
 
 ## Features
 
-- **Explicit invocation only**: Runs only when invoked via `/git-sync-push` (or named directly); never auto-triggers during normal conversation.
+- **Explicit invocation only**: Runs only when invoked via `/git-sync-push-lite` (or named directly); never auto-triggers during normal conversation.
 - **Zero-write guardrails**: Defers all Git writes (`checkout`, `reset`, `add`, `commit`, `push`) until final confirmation, prohibits `--force`, and avoids echoing raw secret values.
 - **Smart change review**:
   - Pre-screens staged, unstaged, untracked files, and unpushed commits for potential secrets (`.env*`, API keys/tokens, private keys).
@@ -32,38 +32,38 @@ Pure Markdown instructions (~60 lines), zero executable scripts, and strict conf
 ### Quick Install (Cross-Agent)
 
 ```bash
-npx skills add fengweijun-code/git-sync-push
+npx skills add fengweijun-code/git-sync-push-lite
 ```
 
 ### Google Antigravity
 
 ```bash
 # Project-level (macOS / Linux / Git Bash)
-git clone https://github.com/fengweijun-code/git-sync-push.git .agents/skills/git-sync-push
+git clone https://github.com/fengweijun-code/git-sync-push-lite.git .agents/skills/git-sync-push-lite
 
 # Global for all projects (macOS / Linux / Git Bash)
-git clone https://github.com/fengweijun-code/git-sync-push.git ~/.gemini/config/skills/git-sync-push
+git clone https://github.com/fengweijun-code/git-sync-push-lite.git ~/.gemini/config/skills/git-sync-push-lite
 ```
 
 ```powershell
 # Global for all projects (Windows PowerShell)
-git clone https://github.com/fengweijun-code/git-sync-push.git "$env:USERPROFILE\.gemini\config\skills\git-sync-push"
+git clone https://github.com/fengweijun-code/git-sync-push-lite.git "$env:USERPROFILE\.gemini\config\skills\git-sync-push-lite"
 ```
 
 ### Other Agent Skills–Compatible Tools
 
-Clone or copy this repository into your agent's skills directory—for example, `.claude/skills/git-sync-push` or `~/.claude/skills/git-sync-push` for **Claude Code**, `.agents/skills/git-sync-push` or `~/.codex/skills/git-sync-push` for **Codex**, or `.cursor/skills/git-sync-push` for **Cursor**.
+Clone or copy this repository into your agent's skills directory—for example, `.claude/skills/git-sync-push-lite` or `~/.claude/skills/git-sync-push-lite` for **Claude Code**, `.agents/skills/git-sync-push-lite` or `~/.codex/skills/git-sync-push-lite` for **Codex**, or `.cursor/skills/git-sync-push-lite` for **Cursor**.
 
 ## Usage
 
-Open your Git project as the active workspace (or launch your agent inside the repository directory), then invoke directly in the chat input (or use `$git-sync-push` in Codex):
+Open your Git project as the active workspace (or launch your agent inside the repository directory), then invoke directly in the chat input (or use `$git-sync-push-lite` in Codex):
 
 ```text
-/git-sync-push
+/git-sync-push-lite
 ```
 
 > **Tips**
-> - **Choosing the response language**: In an ongoing conversation, the skill automatically follows the language you've been using (ignoring pasted code and logs). In a brand-new chat with no prior history, a bare `/git-sync-push` defaults to English—to start immediately in another language, simply append a short cue in that language (e.g., `/git-sync-push 同步`, `/git-sync-push en français`, or `/git-sync-push en español`).
+> - **Choosing the response language**: In an ongoing conversation, the skill automatically follows the language you've been using (ignoring pasted code and logs). In a brand-new chat with no prior history, a bare `/git-sync-push-lite` defaults to English—to start immediately in another language, simply append a short cue in that language (e.g., `/git-sync-push-lite 同步`, `/git-sync-push-lite en français`, or `/git-sync-push-lite en español`).
 > - **Going back at any time**: Before final execution (Step 5), nothing is written to Git. If you change your mind at any prompt (e.g., want to inspect the full diff or tweak the commit message), simply reply asking to go back to an earlier step.
 > - **Security note**: Because this skill consists of pure Markdown instructions that rely on agent adherence rather than hard-coded Git hooks, keep using `.gitignore` and remote branch protection rules on critical repositories.
 

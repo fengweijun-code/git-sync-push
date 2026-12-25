@@ -1,13 +1,13 @@
 ---
-name: git-sync-push
+name: git-sync-push-lite
 description: >-
   Summarizes and optionally displays all Git changes in full, then runs git add,
   commit, and push after the user confirms the commit message and target branch.
-  ONLY load when the user explicitly invokes /git-sync-push or names this skill
-  directly; never auto-trigger during normal conversation.
+  ONLY load when the user explicitly invokes /git-sync-push-lite or names this
+  skill directly; never auto-trigger during normal conversation.
 license: MIT
 ---
-# Git Sync & Push Workflow
+# Git Sync & Push Lite Workflow
 
 > **Guardrails**:
 > - No Git writes (`checkout`, `reset`, `add`, `commit`, `push`) before Step 5 confirmations (leave index/branch untouched on cancel); never `--force`; never print raw secrets.
