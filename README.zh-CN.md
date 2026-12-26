@@ -20,7 +20,7 @@ Agent：
   M README.md      更新使用说明
 
 是否查看完整代码差异？
-  1. 否（推荐）
+  1. 否
   2. 是
 
 你：否
@@ -87,7 +87,7 @@ git clone https://github.com/fengweijun-code/git-sync-push-lite.git "$env:USERPR
 | :--- | :--- |
 | `/git-sync-push-lite` | 逐步确认每一步决定 |
 | `/git-sync-push-lite fast` | 汇总改动、提交信息与目标分支，一次确认后执行 |
-| `/git-sync-push-lite auto` | 安全检查全部通过后直接提交并推送（遇风险自动暂停） |
+| `/git-sync-push-lite auto` | 默认提交全部改动、自动生成提交信息并推送到当前分支，安全检查通过后直接执行（遇风险自动暂停） |
 
 ## 提前告诉它你的决定
 
@@ -116,11 +116,11 @@ git clone https://github.com/fengweijun-code/git-sync-push-lite.git "$env:USERPR
 
 ## 它会如何保护你的操作
 
-- **确认前不会修改你的仓库**：在最终确认前不会执行 `checkout`、`add`、`commit` 或 `push`；中途可以随时退回修改决定或取消，不会留下半途而废的暂存记录或分支变动。
+- **授权前不会修改你的仓库**：在获得你确认（或明确启用 `auto`）前不会执行 `checkout`、`add`、`commit` 或 `push`；执行前随时可以退回修改决定或取消，不会留下半途而废的暂存记录或分支变动。
 - **遇到风险时自动暂停** *（即使在 `fast` 或 `auto` 模式下也同样生效）*：
   - 存在冲突、进行中的 `merge`/`rebase`/`cherry-pick`/`revert` 或游离 `HEAD` 时直接中止。
   - 提前检查暂存区、工作区、未跟踪文件及本地待推送提交中的 `.env*`、API Key/Token 和私钥（历史提交含密钥会阻断推送；未提交改动会先请你确认排除或取消暂存；绝不回显明文密钥）。
-  - 分支落后或分叉（`behind`/`diverged`）、暂存区与工作区混有改动（绝不静默扩大你的暂存范围）、缺少或多个远端、以及新建/未匹配分支名时，都会先暂停向你确认。
+  - 分支落后或分叉（`behind`/`diverged`）、未指定范围时的混合暂存（绝不静默扩大你的暂存范围）、缺少或多个远端、以及新建/未匹配分支名时，都会先暂停向你确认。
 - **照顾真实开发里的细节**：
   - 永远不执行 `--force` 强推。
   - 随口一句“帮我推一下”“帮我同步”绝不会误触发 `fast` 或 `auto`。

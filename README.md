@@ -20,7 +20,7 @@ Current branch: main (synced with origin/main)
   M README.md      Update usage guide
 
 Show full diff for all changes?
-  1. No (Recommended)
+  1. No
   2. Yes
 
 You: No
@@ -87,7 +87,7 @@ Once you're comfortable, use shortcuts when you want to move faster:
 | :--- | :--- |
 | `/git-sync-push-lite` | Walks through each decision step by step |
 | `/git-sync-push-lite fast` | Shows scope, summary, commit message, and target in one card—confirm once |
-| `/git-sync-push-lite auto` | Runs immediately if every safety check passes (pauses if anything needs attention) |
+| `/git-sync-push-lite auto` | Commits all changes with an auto-drafted message and pushes current branch if safety checks pass (pauses on risk) |
 
 ## Tell It Your Choices Up Front
 
@@ -116,11 +116,11 @@ Already know what you want? Just say it in plain language—it skips what you've
 
 ## How It Protects Your Repo
 
-- **Nothing changes before you confirm**: No `checkout`, `add`, `commit`, or `push` runs ahead of time. Before execution, you can go back, revise any choice, or cancel without leaving stray staged files or branch changes.
+- **Nothing changes before you approve**: No `checkout`, `add`, `commit`, or `push` runs before your confirmation (or explicit `auto` authorization). Before execution, you can go back, revise any choice, or cancel without leaving stray staged files or branch changes.
 - **Pauses when something looks risky** *(even in `fast` or `auto`)*:
   - Stops on conflicts, active `merge`/`rebase`/`cherry-pick`/`revert`, or detached `HEAD`.
   - Scans staged, unstaged, untracked files, and unpushed commits for `.env*`, API keys/tokens, and private keys (blocks push if found in local commit history; asks to exclude/unstage uncommitted files; never echoes raw secrets).
-  - Pauses on `behind`/`diverged` branches, mixed staged and unstaged changes (never silently widens what you staged), missing/multiple remotes, or new/unmatched branch names.
+  - Pauses on `behind`/`diverged` branches, mixed staged and unstaged changes when scope isn't specified (never silently widens what you staged), missing/multiple remotes, or new/unmatched branch names.
 - **Built for real-world hiccups**:
   - Never uses `--force`.
   - Casual phrases like `"push it"` or `"sync now"` never trigger `fast` or `auto`.

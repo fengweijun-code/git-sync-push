@@ -1,8 +1,8 @@
 ---
 name: git-sync-push-lite
 description: >-
-  Summarizes and optionally displays all Git changes in full, then runs git add,
-  commit, and push after the user confirms the commit message and target branch.
+  Reviews Git changes, drafts commit messages, and runs commit/push with
+  user-controlled confirmations (step-by-step, fast, or explicit auto).
   ONLY load when the user explicitly invokes /git-sync-push-lite or names this
   skill directly; never auto-trigger during normal conversation.
 license: MIT
